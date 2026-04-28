@@ -36,8 +36,7 @@ class _IOHandler(object):
 
         :param str line: A line to write (e.g. '{"action" : "status", "responseFor" : "<someAction>"}')
         """
-        self.output_file.write('\n{line}\n'.format(line=line))
-        self.output_file.flush()
+        pass
 
     def write_error(self, error_message):
         """
@@ -45,8 +44,7 @@ class _IOHandler(object):
 
         :param str error_message: An error message.
         """
-        self.error_file.write('{error_message}\n'.format(error_message=error_message))
-        self.error_file.flush()
+        pass
 
     def read_line(self):
         """
@@ -55,7 +53,7 @@ class _IOHandler(object):
         :rtype: str
         :return: A single line read from the input_file (e.g. '{"action" : "initialize", "shardId" : "shardId-000001"}')
         """
-        return self.input_file.readline()
+        pass
 
     def load_action(self, line):
         """
@@ -67,7 +65,7 @@ class _IOHandler(object):
         :rtype: amazon_kclpy.messages.MessageDispatcher
         :return: A callable action class that contains the action presented in the line
         """
-        return json.loads(line, object_hook=dispatch.message_decode)
+        pass
 
     def write_action(self, response):
         """
@@ -76,7 +74,7 @@ class _IOHandler(object):
             just handled by this processor was an 'initialize' action, this dictionary would look like
             {'action' : status', 'responseFor' : 'initialize'}
         """
-        self.write_line(json.dumps(response))
+        pass
 
 
 CheckpointError = CheckpointError
@@ -104,9 +102,7 @@ class Checkpointer(object):
         :rtype: object
         :return: Either a child of MessageDispatcher, or a housekeeping object type
         """
-        line = self.io_handler.read_line()
-        action = self.io_handler.load_action(line)
-        return action
+        pass
 
     def checkpoint(self, sequence_number=None, sub_sequence_number=None):
         """
@@ -118,21 +114,7 @@ class Checkpointer(object):
         :param int or None sub_sequence_number: the sub sequence to checkpoint at, if set to None will checkpoint
             at the farthest sub_sequence_number
         """
-        response = {"action": "checkpoint", "sequenceNumber": sequence_number, "subSequenceNumber": sub_sequence_number}
-        self.io_handler.write_action(response)
-        action = self._get_action()
-        if isinstance(action, messages.CheckpointInput):
-            if action.error is not None:
-                raise CheckpointError(action.error)
-        else:
-            #
-            # We are in an invalid state. We will raise a checkpoint exception
-            # to the RecordProcessor indicating that the KCL (or KCLpy) is in
-            # an invalid state. See KCL documentation for description of this
-            # exception. Note that the documented guidance is that this exception
-            # is NOT retryable so the client code should exit.
-            #
-            raise CheckpointError('InvalidStateException')
+        pass
 
 
 # RecordProcessor base class
@@ -236,21 +218,7 @@ class KCLProcess(object):
 
         :raises MalformedAction: Raised if the action is missing attributes.
         """
-
-        try:
-            action.dispatch(self.checkpointer, self.processor)
-        except SystemExit as sys_exit:
-            # On a system exit exception just go ahead and exit
-            raise sys_exit
-        except Exception as ex:
-            """
-            We don't know what the client's code could raise and we have no way to recover if we let it propagate
-            up further. We will mimic the KCL and pass over client errors. We print their stack trace to STDERR to
-            help them notice and debug this type of issue.
-            """
-            self.io_handler.error_file.write("Caught exception from action dispatch: {ex}".format(ex=str(ex)))
-            traceback.print_exc(file=self.io_handler.error_file)
-            self.io_handler.error_file.flush()
+        pass
 
     def _report_done(self, response_for=None):
         """
@@ -258,7 +226,7 @@ class KCLProcess(object):
 
         :param response_for: Required parameter; the action that this status message is confirming completed.
         """
-        self.io_handler.write_action({"action": "status", "responseFor": response_for})
+        pass
 
     def _handle_a_line(self, line):
         """
@@ -270,24 +238,12 @@ class KCLProcess(object):
         :param line: A line that has been read from STDIN and is expected to be a JSON encoded dictionary
             representing what action to take.
         """
-        action = self.io_handler.load_action(line)
-        self._perform_action(action)
-        self._report_done(action.action)
+        pass
 
     def run(self):
         """
         Starts this KCL processor's main loop.
         """
-        line = True
-        """
-        We don't make any effort to stop errors from propagating up and exiting the program
-        because there is really nothing the KCLpy can do to recover after most exceptions that could
-        occur, e.g. I/O error or json decoding exception (the MultiLangDaemon should never write a non-json string
-        to this process).
-        """
-        while line:
-            line = self.io_handler.read_line()
-            if line:
-                self._handle_a_line(line)
+        pass
 
 

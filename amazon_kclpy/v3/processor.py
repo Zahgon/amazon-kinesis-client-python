@@ -98,7 +98,7 @@ class V2toV3Processor(RecordProcessorBase):
         :param amazon_kclpy.messages.InitializeInput initialize_input: the initialization request
         :return: None
         """
-        self.delegate.initialize(initialize_input)
+        pass
 
     def process_records(self, process_records_input):
         """
@@ -108,7 +108,7 @@ class V2toV3Processor(RecordProcessorBase):
             to process
         :return: None
         """
-        self.delegate.process_records(process_records_input)
+        pass
 
     def lease_lost(self, lease_lost_input):
         """
@@ -119,7 +119,7 @@ class V2toV3Processor(RecordProcessorBase):
         (currently this is empty)
         :return: None
         """
-        self.delegate.shutdown(ShutdownInput.zombie())
+        pass
 
     def shard_ended(self, shard_ended_input):
         """
@@ -128,7 +128,7 @@ class V2toV3Processor(RecordProcessorBase):
         shard.
         :return: None
         """
-        self.delegate.shutdown(ShutdownInput.terminate(shard_ended_input.checkpointer))
+        pass
 
     def shutdown_requested(self, shutdown_requested_input):
         """
@@ -137,4 +137,4 @@ class V2toV3Processor(RecordProcessorBase):
         :param amazon_kclpy.messages.ShutdownRequested shutdown_requested_input: information related to the record processor shutdown
         :return: None
         """
-        self.delegate.shutdown_requested(shutdown_requested_input)
+        pass

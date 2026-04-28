@@ -64,7 +64,7 @@ class InitializeInput(MessageDispatcher):
         :return: the shard id
         :rtype: str
         """
-        return self._shard_id
+        pass
 
     @property
     def sequence_number(self):
@@ -75,7 +75,7 @@ class InitializeInput(MessageDispatcher):
         :return: the sequence number
         :rtype: str or None
         """
-        return self._sequence_number
+        pass
 
     @property
     def sub_sequence_number(self):
@@ -86,7 +86,7 @@ class InitializeInput(MessageDispatcher):
         :return: the subsequence number
         :rtype: int
         """
-        return self._sub_sequence_number
+        pass
 
     @property
     def action(self):
@@ -96,10 +96,10 @@ class InitializeInput(MessageDispatcher):
         :return: the original action value
         :rtype: str
         """
-        return self._action
+        pass
 
     def dispatch(self, checkpointer, record_processor):
-        record_processor.initialize(self)
+        pass
 
 
 class ProcessRecordsInput(MessageDispatcher):
@@ -120,7 +120,7 @@ class ProcessRecordsInput(MessageDispatcher):
         :return: records that are part of this request
         :rtype: list[amazon_kclpy.messages.Record]
         """
-        return self._records
+        pass
 
     @property
     def millis_behind_latest(self):
@@ -130,7 +130,7 @@ class ProcessRecordsInput(MessageDispatcher):
         :return: the number of milliseconds
         :rtype: int
         """
-        return self._millis_behind_latest
+        pass
 
     @property
     def checkpointer(self):
@@ -140,7 +140,7 @@ class ProcessRecordsInput(MessageDispatcher):
         :return: the checkpointer for this request
         :rtype: amazon_kclpy.kcl.Checkpointer
         """
-        return self._checkpointer
+        pass
 
     @property
     def action(self):
@@ -150,11 +150,10 @@ class ProcessRecordsInput(MessageDispatcher):
         :return: the original action value
         :rtype: str
         """
-        return self._action
+        pass
 
     def dispatch(self, checkpointer, record_processor):
-        self._checkpointer = checkpointer
-        record_processor.process_records(self)
+        pass
 
 
 class LeaseLostCheckpointer:
@@ -175,11 +174,11 @@ class ShutdownInput:
 
     @staticmethod
     def zombie():
-        return ShutdownInput("ZOMBIE", LeaseLostCheckpointer())
+        pass
 
     @staticmethod
     def terminate(checkpointer):
-        return ShutdownInput("TERMINATE", checkpointer)
+        pass
 
     def __init__(self, reason, checkpointer):
         self._action = 'shutdown'
@@ -197,7 +196,7 @@ class ShutdownInput:
         :return: the reason for the shutdown
         :rtype: str
         """
-        return self._reason
+        pass
 
     @property
     def checkpointer(self):
@@ -207,7 +206,7 @@ class ShutdownInput:
         :return: the checkpointer
         :rtype: amazon_kclpy.kcl.Checkpointer
         """
-        return self._checkpointer
+        pass
 
     @property
     def action(self):
@@ -217,7 +216,7 @@ class ShutdownInput:
         :return: the original action value
         :rtype: str
         """
-        return self._action
+        pass
 
 
 class LeaseLostInput(MessageDispatcher):
@@ -236,7 +235,7 @@ class LeaseLostInput(MessageDispatcher):
         :return: the name of the action
         :rtype: str
         """
-        return self._action
+        pass
 
     def dispatch(self, checkpointer, record_processor):
         """
@@ -246,7 +245,7 @@ class LeaseLostInput(MessageDispatcher):
         :param record_processor: the record processor to dispatch the call to
         :return: None
         """
-        record_processor.lease_lost(self)
+        pass
 
 
 class ShardEndedInput(MessageDispatcher):
@@ -266,7 +265,7 @@ class ShardEndedInput(MessageDispatcher):
         :return: the action name
         :rtype: str
         """
-        return self._action
+        pass
 
     @property
     def checkpointer(self):
@@ -275,7 +274,7 @@ class ShardEndedInput(MessageDispatcher):
         :return: the checkpointer
         :rtype: Checkpointer
         """
-        return self._checkpointer
+        pass
 
     def dispatch(self, checkpointer, record_processor):
         """
@@ -284,8 +283,7 @@ class ShardEndedInput(MessageDispatcher):
         :param checkpointer: the checkpointer to be used to officially end processing on the shard
         :param record_processor: the record processor that will handle the shard end message
         """
-        self._checkpointer = checkpointer
-        record_processor.shard_ended(self)
+        pass
 
 
 class ShutdownRequestedInput(MessageDispatcher):
@@ -304,7 +302,7 @@ class ShutdownRequestedInput(MessageDispatcher):
         :return: the checkpointer
         :rtype: amazon_kclpy.kcl.Checkpointer
         """
-        return self._checkpointer
+        pass
 
     @property
     def action(self):
@@ -314,11 +312,10 @@ class ShutdownRequestedInput(MessageDispatcher):
         :return: the original action value
         :rtype: str
         """
-        return self._action
+        pass
 
     def dispatch(self, checkpointer, record_processor):
-        self._checkpointer = checkpointer
-        record_processor.shutdown_requested(self)
+        pass
 
 
 class CheckpointInput(object):
@@ -350,7 +347,7 @@ class CheckpointInput(object):
         :return: the sequence number
         :rtype: str or None
         """
-        return self._sequence_number
+        pass
 
     @property
     def sub_sequence_number(self):
@@ -361,7 +358,7 @@ class CheckpointInput(object):
         :return: the sub-sequence number
         :rtype: int or None
         """
-        return self._sub_sequence_number
+        pass
 
     @property
     def error(self):
@@ -371,7 +368,7 @@ class CheckpointInput(object):
         :return: the error message
         :rtype: str or None
         """
-        return self._error
+        pass
 
 
 class Record(object):
@@ -410,7 +407,7 @@ class Record(object):
         :return: a string representing the raw bytes from
         :rtype: str
         """
-        return base64.b64decode(self._data)
+        pass
     
     @property
     def sequence_number(self):
@@ -423,7 +420,7 @@ class Record(object):
         :return: the sequence number
         :rtype: str
         """
-        return self._sequence_number
+        pass
     
     @property
     def sub_sequence_number(self):
@@ -434,7 +431,7 @@ class Record(object):
         :return: the sub-sequence number
         :rtype: int
         """
-        return self._sub_sequence_number
+        pass
 
     @property
     def timestamp_millis(self):
@@ -444,7 +441,7 @@ class Record(object):
         :return: the timestamp in milliseconds
         :rtype: int
         """
-        return self._timestamp_millis
+        pass
 
     @property
     def approximate_arrival_timestamp(self):
@@ -454,7 +451,7 @@ class Record(object):
         :return: the timestamp
         :rtype: datetime
         """
-        return self._approximate_arrival_timestamp
+        pass
 
     @property
     def partition_key(self):
@@ -464,7 +461,7 @@ class Record(object):
         :return: the partition key
         :rtype: str
         """
-        return self._partition_key
+        pass
 
     @property
     def data(self):
@@ -474,10 +471,10 @@ class Record(object):
         :return: a string containing the Base64 data
         :rtype: str
         """
-        return self._data
+        pass
 
     def get(self, field):
-        return self._json_dict[field]
+        pass
     
     def __getitem__(self, field):
         return self.get(field)

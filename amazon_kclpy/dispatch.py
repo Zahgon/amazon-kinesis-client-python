@@ -24,7 +24,7 @@ _serializers = {
 
 
 def _format_serializer_names():
-    return ", ".join('"{k}"'.format(k=k) for k in _serializers.keys())
+    pass
 
 
 def message_decode(json_dict):
@@ -39,15 +39,4 @@ def message_decode(json_dict):
     :raises MalformedAction: if the JSON object is missing action, or an appropriate serializer for that
         action can't be found
     """
-    try:
-        action = json_dict["action"]
-    except KeyError as key_error:
-        raise MalformedAction("Action {json_dict} was expected to have key {key!s}".format(json_dict=json_dict,
-                                                                                           key=key_error))
-    try:
-        serializer = _serializers[action]
-    except KeyError:
-        raise MalformedAction("Received an action which couldn't be understood. Action was '{action}' -- Allowed {keys}"
-                              .format(action=action, keys=_format_serializer_names()))
-
-    return serializer(json_dict)
+    pass
